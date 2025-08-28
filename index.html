@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Layout Assignment</title>
+
+  <style>
+    /* ========== Base Styles ========== */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* Header with Flexbox */
+    .header {
+      display: flex;               /* Flexbox */
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      background: #333;
+      color: #fff;
+    }
+
+    .nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav a {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* Intro Section */
+    .intro {
+      padding: 20px;
+      text-align: center;
+    }
+
+    /* Grid Section */
+    .grid-section {
+      display: grid;               /* CSS Grid */
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .card {
+      background: #f4f4f4;
+      padding: 30px;
+      text-align: center;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      background: #333;
+      color: white;
+      padding: 10px;
+    }
+
+    /* ========== Responsive Design (Media Queries) ========== */
+
+    /* Tablet (2-column grid) */
+    @media (max-width: 900px) {
+      .grid-section {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .header {
+        flex-direction: column;  /* Stack logo + nav vertically */
+        gap: 10px;
+      }
+    }
+
+    /* Mobile (1-column grid) */
+    @media (max-width: 600px) {
+      .grid-section {
+        grid-template-columns: 1fr;
+      }
+
+      .nav ul {
+        flex-direction: column;  /* Vertical nav */
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1>My Responsive Website</h1>
+    <nav class="nav">
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <h2>Welcome</h2>
+      <p>This layout demonstrates Flexbox, CSS Grid, and responsive design with media queries.</p>
+    </section>
+
+    <section class="grid-section">
+      <div class="card">Box 1</div>
+      <div class="card">Box 2</div>
+      <div class="card">Box 3</div>
+      <div class="card">Box 4</div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 Responsive Assignment</p>
+  </footer>
+</body>
+</html>
